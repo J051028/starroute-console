@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>星途导航 · StarRouteX 通勤台</title>
+<meta name="description" content="用真实天文距离规划银河航线：选站点、比价四种船型、逐段语音导航。纯前端单页，零依赖。" />
+<meta name="theme-color" content="#070b18" />
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">✦</div>
+      <div><b>星途导航</b><i>STARROUTEX</i></div>
+    </div>
+    <div class="scale"><span>Milky Way</span><b id="scaleMain">20,000 ly</b><span class="bar"></span><span id="scaleSub">1:2.4×10¹⁶</span></div>
+    <div class="spacer"></div>
+    <div class="tabs">
+      <button class="tb on" data-tab="plan">行程</button>
+      <button class="tb" data-tab="explore">探索</button>
+      <button class="tb" data-tab="routes">路线</button>
+      <button class="tb" data-tab="me">我的</button>
+    </div>
+    <button class="icon on" id="btnVoice" title="逐段语音导航">🔊 语音</button>
+    <button class="icon on" id="btnManual">✋ 手动</button>
+    <button class="icon on" id="btnSound">♪ 音效</button>
+  </header>
+
+  <main class="main" id="main">
+    <section class="mapwrap" id="mapwrap">
+      <canvas id="map"></canvas>
+
+      <div class="legend"><b id="legTitle">星域总览</b><div id="legSub">Milky Way · 20,000 光年视野</div></div>
+
+      <div class="maptools">
+        <div class="mt" data-map="layer"><span>▤</span>图层</div>
+        <div class="mt" data-map="traffic"><span>▥</span>路况</div>
+        <div class="mt" data-map="reach"><span>◎</span>可达</div>
+      </div>
+
+      <div class="hudcard" id="hudCard"></div>
+      <div id="logs"></div>
+
+      <div id="drive">
+        <div class="dico"><svg viewBox="0 0 24 24" id="dirIcon"><path d="M12 20V5M12 5l-6 6M12 5l6 6"/></svg></div>
+        <div class="dmain">
+          <div class="dt1" id="dDist">—</div>
+          <div class="dt2" id="dText">等待出发</div>
+        </div>
+        <div class="dmid">
+          <div class="dnums"><span class="l">剩余</span><b id="dRemain">—</b><i>/</i><b id="dEta">—</b><div class="pbar"><i id="dProg"></i></div></div>
+          <div class="dnums" style="margin:0"><span class="l" id="dStop">第 1 段</span></div>
+        </div>
+        <button class="gobtn" id="goNext">继续 ›</button>
+      </div>
+
+      <div id="arrive">
+        <div class="arv-head">
+          <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 13l4 4 10-10"/></svg></div>
+          <div><div class="arv-t">已到达</div><div class="arv-s" id="arvSub">—</div></div>
+        </div>
+        <div class="cells">
+          <div class="cell"><i>总里程</i><b id="arvDist">—</b></div>
+          <div class="cell"><i>总用时</i><b id="arvTime">—</b></div>
+          <div class="cell"><i>实付</i><b id="arvPay">—</b></div>
+        </div>
+        <div class="stars" id="arvStars"></div>
+        <div class="tip" id="arvTip">给这趟通勤打个分</div>
+        <button class="wbtn" id="arvAgain">再走一次</button>
+        <button class="wbtn ghost" id="arvHome">回到行程台</button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="sideScroll" id="sideBody"></div>
+      <div class="sumHost" id="sumHost"></div>
+    </aside>
+  </main>
+</div>
+<script src="./assets/app.js"></script>
+</body>
+</html>
